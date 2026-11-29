@@ -87,7 +87,7 @@ var go=false,t0=0,i=0,last=-1;
 function tick(n){if(!t0)t0=n;var e=n-t0;var j=i;while(j<cs.length&&T[j]<=e)j++;
  if(j!==i){i=j;var c=cs[i-1],ln=c.parentNode.parentNode,lt=ln.offsetTop-4;clip(c.offsetLeft+c.offsetWidth+4,lt,ln.offsetTop+ln.offsetHeight-6)}
  if(i<cs.length)requestAnimationFrame(tick);else w.style.clipPath='none'}
-function start(){if(go)return;go=true;if(b)b.style.visibility='visible';setTimeout(function(){requestAnimationFrame(tick)},500)}
+function start(){if(go)return;go=true;var BD=0;if(b){b.style.clipPath='inset(-40px 0 -40px 100%)';b.style.visibility='visible';var k=0;BD=1100;(function s(){k++;b.style.clipPath=k>=4?'none':'inset(-40px 0 -40px '+(100-k*25)+'%)';if(k<4)setTimeout(s,160)})()}setTimeout(function(){requestAnimationFrame(tick)},500+BD)}
 var done=false;function once(){if(!done){done=true;start()}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(once);setTimeout(once,2500);
 })();
