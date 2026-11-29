@@ -25,12 +25,13 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;oversc
 .top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:center;padding-top:calc(env(safe-area-inset-top) + 6.5vh);direction:rtl}
 #slogan{margin:0;font-family:"FbElectronSansHeb","Heebo","Arial Hebrew",Arial,sans-serif;font-weight:400;font-size:min(8.6vw,6.2vh);line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
 #slogan sup{font-size:.26em;font-weight:700;line-height:1;vertical-align:baseline;position:relative;top:-1.55em;margin-inline-start:.1em;font-family:Arial,sans-serif;-webkit-text-stroke:.02em #fff}
-.stage{position:absolute;left:0;right:0;top:19vh;bottom:4vh;z-index:3;display:flex;align-items:center;justify-content:center}
+.stage{position:absolute;left:0;right:0;top:19vh;bottom:9vh;z-index:3;display:flex;align-items:center;justify-content:center}
 .note{--w:min(94vw,calc(64vh / 1.0344),720px);width:var(--w);aspect-ratio:1600/1655;position:relative;container-type:inline-size}
 @media (min-width:700px) and (max-width:1100px) and (orientation:portrait){.note{--w:min(94vw,calc(64vh / 1.0344),520px)}}
 @media (min-width:900px) and (max-width:1250px) and (orientation:landscape) and (min-height:700px){.note{--w:min(94vw,calc(64vh / 1.0344),400px)}}
 .note img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 #thanks{position:absolute;left:0;top:0;width:73cqw;margin:0;font-family:"Reenie","Caveat","Bradley Hand",cursive;font-size:5.75cqw;line-height:1.12;color:#1c2f7a;text-align:left;transform-origin:0 0;transform:translate(calc(var(--w)*.1655),calc(var(--w)*.120)) matrix(.99768,.06802,-.06802,.99768,0,0);filter:url(#ink);font-synthesis:none;hyphens:none;text-wrap:pretty}
+#thanks .l{display:block;white-space:nowrap}
 #thanks .w{display:inline-block;white-space:nowrap}
 #thanks .c{display:inline-block}
 #bsd{position:absolute;left:0;top:0;margin:0;font-family:"LiaShaharHadar",serif;font-size:3.7cqw;line-height:1;color:#1c2f7a;white-space:nowrap;direction:rtl;transform-origin:50% 50%;transform:translate(calc(var(--w)*.915),calc(var(--w)*.136)) translate(-50%,-50%) matrix(.99768,.06802,-.06802,.99768,0,0);filter:url(#ink);font-synthesis:none}
@@ -58,12 +59,17 @@ fill();addEventListener('resize',fill);if(window.ResizeObserver)new ResizeObserv
 function r(){s=(s*16807)%2147483647;return s/2147483647}
 function g(a){return (r()*2-1)*a}
 p.textContent='';var drift=0;
-t.split(/\s+/).forEach(function(word,wi){var w=document.createElement('span');w.className='w';
- var wy=Math.sin(wi*.55)*.022+g(.018),wr=g(.9),wsz=1+g(.025);
+var LINES=["With AI bots, assistants, you name","it, building websites faster than","people can come up with reasons","to have one, we figured we might","as well join the circus. Did we need","one? Not really. Did anyone ask","for one? Absolutely not. But at","this point, it takes more effort to","justify not having a website than to","actually build one. So here we are.","Business as usual, just with a URL."];
+if(LINES.join(' ')!==t.replace(/\s+/g,' '))LINES=[t];
+var wi=0;
+LINES.forEach(function(line){var ln=document.createElement('span');ln.className='l';
+ line.split(' ').forEach(function(word){var w=document.createElement('span');w.className='w';
+ var wy=Math.sin(wi*.55)*.022+g(.018),wr=g(.9),wsz=1+g(.025);wi++;
  for(var i=0;i<word.length;i++){var c=document.createElement('span');c.className='c';c.textContent=word[i];
   c.style.transform='translateY('+(wy+g(.02)).toFixed(3)+'em) rotate('+(wr+g(1.1)).toFixed(2)+'deg) scale('+(wsz+g(.02)).toFixed(3)+')';
   c.style.opacity=(.86+r()*.14).toFixed(2);w.appendChild(c)}
- p.appendChild(w);p.appendChild(document.createTextNode(' '))});
+ ln.appendChild(w);ln.appendChild(document.createTextNode(' '))});
+ p.appendChild(ln)});
 })();
 </script>
 </body></html>
