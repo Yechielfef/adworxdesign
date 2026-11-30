@@ -75,24 +75,6 @@ LINES.forEach(function(line){var ln=document.createElement('span');ln.className=
 })();
 </script>
 <script>
-(function(){var p=document.getElementById('thanks'),b=document.getElementById('bsd');if(!p)return;
-var cs=[].slice.call(p.querySelectorAll('.c'));if(!cs.length)return;
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1468px;height:1462px';p.parentNode.insertBefore(w,p);w.appendChild(p);
-var OX=168.5,OY=170.9;
-function clip(x,lt,lb){w.style.clipPath='polygon(0 0,1468px 0,1468px '+(OY+lt)+'px,'+(OX+x)+'px '+(OY+lt)+'px,'+(OX+x)+'px '+(OY+lb)+'px,0 '+(OY+lb)+'px)'}
-w.style.clipPath='inset(0 0 100% 0)';if(b)b.style.visibility='hidden';
-var T=[],t=0;cs.forEach(function(c,i){T.push(t);var nx=cs[i+1],ws=nx&&nx.parentNode!==c.parentNode;t+=36;if(ws)t+=36;if(c.parentNode.parentNode!==(nx&&nx.parentNode.parentNode))t+=36});
-var go=false,t0=0,i=0,last=-1;
-function tick(n){if(!t0)t0=n;var e=n-t0;var j=i;while(j<cs.length&&T[j]<=e)j++;
- if(j!==i){i=j;var c=cs[i-1],ln=c.parentNode.parentNode,lt=ln.offsetTop-4;clip(c.offsetLeft+c.offsetWidth+4,lt,ln.offsetTop+ln.offsetHeight-6)}
- if(i<cs.length)requestAnimationFrame(tick);else w.style.clipPath='none'}
-function start(){if(go)return;go=true;var BD=0;if(b){b.style.clipPath='inset(-40px 0 -40px 100%)';b.style.visibility='visible';var k=0;BD=1100;(function s(){k++;b.style.clipPath=k>=4?'none':'inset(-40px 0 -40px '+(100-k*25)+'%)';if(k<4)setTimeout(s,160)})()}setTimeout(function(){requestAnimationFrame(tick)},500+BD)}
-var done=false;function once(){if(!done){done=true;start()}}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(once);setTimeout(once,2500);
-})();
-</script>
-<script>
 (function(){var note=document.getElementById('note'),pl=document.getElementById('plane');
 var Q=[[103.7,5.1],[1593.0,105.4],[1450.7,1546.3],[3.7,1488.5]],W=1468,H=1462;
 function solve(A,b){var n=8,i,j,k;for(i=0;i<n;i++){var m=i;for(j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;var t=A[i];A[i]=A[m];A[m]=t;t=b[i];b[i]=b[m];b[m]=t;
