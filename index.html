@@ -52,7 +52,8 @@ var sp=document.getElementById('spread'),src=document.querySelector('#src svg');
 function fill(){var w=sp.clientWidth||innerWidth,hh=sp.clientHeight||innerHeight,h=w*93.6/512.8,g=w*0.009,n=Math.max(2,Math.ceil((hh+g)/(h+g))+1);sp.innerHTML='';
   var wr=document.createElement('div');wr.className='rows';
   for(var i=0;i<n;i++){var c=src.cloneNode(true);if(i)c.style.marginTop=g.toFixed(2)+'px';wr.appendChild(c)}sp.appendChild(wr);var L=Math.max(1,hh-h);document.getElementById('fade').style.background='linear-gradient(to bottom,rgba(0,0,0,.96) 0px,rgba(0,0,0,.8) '+(L*.45).toFixed(1)+'px,rgba(0,0,0,.5) '+(L*.75).toFixed(1)+'px,rgba(0,0,0,0) '+L.toFixed(1)+'px)'}
-fill();addEventListener('resize',fill);if(window.ResizeObserver)new ResizeObserver(fill).observe(sp);
+var lw=0,lh=0,raf=0;function go(){raf=0;var w=sp.clientWidth,hh=sp.clientHeight;if(w===lw&&hh===lh)return;lw=w;lh=hh;fill()}function q(){if(!raf)raf=requestAnimationFrame(go)}
+fill();lw=sp.clientWidth;lh=sp.clientHeight;addEventListener('resize',q);addEventListener('orientationchange',function(){setTimeout(q,250);setTimeout(q,700);setTimeout(q,1500)});if(window.ResizeObserver)new ResizeObserver(q).observe(sp);
 })();
 </script>
 
@@ -84,7 +85,8 @@ function H8(sc){var S=[[0,0],[W,0],[W,H],[0,H]],A=[],b=[];
  for(var i=0;i<4;i++){var x=S[i][0],y=S[i][1],u=Q[i][0]*sc,v=Q[i][1]*sc;A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}return solve(A,b)}
 function fit(){var w=note.clientWidth;if(!w)return;var h=H8(w/1600);
  pl.style.transform='matrix3d('+[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].map(function(n){return +n.toPrecision(10)}).join(',')+')';pl.style.visibility='visible'}
-fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(note);
+var fw=0,fr=0;function fg(){fr=0;var w=note.clientWidth;if(w===fw)return;fw=w;fit()}function fq(){if(!fr)fr=requestAnimationFrame(fg)}
+fit();fw=note.clientWidth;addEventListener('resize',fq);addEventListener('orientationchange',function(){setTimeout(fq,250);setTimeout(fq,700);setTimeout(fq,1500)});if(window.ResizeObserver)new ResizeObserver(fq).observe(note);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
