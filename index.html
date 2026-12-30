@@ -83,24 +83,32 @@ body{position:fixed;inset:0;height:100vh;height:100svh;}
  .theme-toggle .track{width:clamp(44px,3.93vw,82px)}
 }
 
-/* One short kinetic-type introduction; the original vector artwork is unchanged. */
+/* One short, softer kinetic-type entrance. */
 @media (prefers-reduced-motion:no-preference){
- .slogan-word{transform-box:fill-box;transform-origin:center 85%;animation:word-land 720ms both;animation-delay:var(--arrival)}
- .word-0{--arrival:45ms;--lean:4deg}
- .word-2{--arrival:235ms;--lean:-4deg}
- .word-1{--arrival:425ms;--lean:5deg}
- .word-3{--arrival:615ms;--lean:-5deg}
+ .slogan-word{transform-box:fill-box;transform-origin:center 85%;animation:word-land 1070ms both;animation-delay:var(--arrival)}
+ .word-0{--arrival:30ms;--lean:6deg}
+ .word-2{--arrival:285ms;--lean:-5deg}
+ .word-1{--arrival:540ms;--lean:6deg}
+ .word-3{--arrival:795ms;--lean:-6deg}
 }
 @keyframes word-land{
- 0%{opacity:0;transform:translateY(-48%) rotate(var(--lean)) scale(1.035,.98);animation-timing-function:cubic-bezier(.55,.02,.88,.48)}
- 17%{opacity:1}
- 36%{opacity:1;transform:translateY(7%) rotate(0deg) scale(1.045,.92);animation-timing-function:cubic-bezier(.12,.65,.25,1)}
- 57%{transform:translateY(-10%) rotate(calc(var(--lean)*-.36)) scale(.98,1.035);animation-timing-function:cubic-bezier(.55,0,.86,.5)}
- 74%{transform:translateY(2.5%) rotate(0deg) scale(1.02,.97);animation-timing-function:cubic-bezier(.18,.7,.35,1)}
- 88%{transform:translateY(-2%) rotate(0deg) scale(1,1.01)}
+ 0%{opacity:0;transform:translateY(-65%) rotate(var(--lean)) scale(1.015,.99);animation-timing-function:cubic-bezier(.43,.04,.78,.62)}
+ 13%{opacity:1}
+ 34%{opacity:1;transform:translateY(8%) rotate(0deg) scale(1.065,.90);animation-timing-function:cubic-bezier(.18,.73,.3,1)}
+ 53%{transform:translateY(-20%) rotate(calc(var(--lean)*-.4)) scale(.985,1.045);animation-timing-function:cubic-bezier(.46,.08,.78,.52)}
+ 69%{transform:translateY(4%) rotate(0deg) scale(1.025,.95);animation-timing-function:cubic-bezier(.18,.70,.36,1)}
+ 83%{transform:translateY(-6%) rotate(calc(var(--lean)*.13)) scale(.995,1.015);animation-timing-function:cubic-bezier(.42,0,.58,1)}
+ 94%{transform:translateY(1%) rotate(0deg) scale(1.005,.995);animation-timing-function:ease-out}
  100%{opacity:1;transform:none}
 }
-</style></head><body><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch color mode"><span class="track" aria-hidden="true"><span class="thumb"></span></span></button><main class="main"><div class="slogan"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565.5 116.25 384.75 414.75" class="slogan-art" role="img" aria-label="נאר מיט סיעתא דשמיא ®">
+/* Two permanently legible monochrome icons, inverted by the moving thumb. */
+.theme-toggle .track{isolation:isolate;overflow:hidden;border-radius:9999px}
+.theme-toggle .thumb{height:auto;aspect-ratio:1/1;border-radius:50%;z-index:1;transition:transform 350ms cubic-bezier(.24,.7,.25,1),background-color 240ms ease}
+.theme-toggle .mode-icon{position:absolute;z-index:2;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);color:white;mix-blend-mode:difference;pointer-events:none;display:block}
+.theme-toggle .mode-moon{left:25%}
+.theme-toggle .mode-sun{left:75%}
+@media(prefers-reduced-motion:reduce){.theme-toggle .thumb{transition:none}}
+</style></head><body><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch color mode"><span class="track" aria-hidden="true"><span class="thumb"></span><svg class="mode-icon mode-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.3 8.3 0 0 1 9.7 3.5 8.7 8.7 0 1 0 20.5 14.3Z"/></svg><svg class="mode-icon mode-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M18.7 5.3l-2.1 2.1m-9.2 9.2-2.1 2.1"/></svg></span></button><main class="main"><div class="slogan"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565.5 116.25 384.75 414.75" class="slogan-art" role="img" aria-label="נאר מיט סיעתא דשמיא ®">
 <defs>
 <g>
 <g id="adworx-art-glyph-0-0">
