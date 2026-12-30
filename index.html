@@ -16,7 +16,7 @@ body{font-family:"Adworx Code",Consolas,monospace}
 body, .theme-toggle .track,.theme-toggle .thumb{transition:background-color 240ms cubic-bezier(.2,.75,.3,1),color 240ms cubic-bezier(.2,.75,.3,1)}
 .slogan,.logo,.copy{transition:color 240ms cubic-bezier(.2,.75,.3,1)}
 .theme-toggle{position:absolute;z-index:10;top:calc(6.9vh - 8px);right:calc(5.9vw - 4px);border:0;background:none;color:var(--ink);padding:8px 4px;cursor:pointer;min-height:44px;display:grid;place-items:center;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.theme-toggle .track{display:block;position:relative;width:clamp(48px,3.93vw,82px);height:auto;aspect-ratio:2/1;border-radius:999px;background:var(--ink);color:var(--paper)}
+.theme-toggle .track{display:block;position:relative;width:clamp(44px,3.5vw,74px);height:auto;aspect-ratio:2/1;border-radius:999px;background:var(--ink);color:var(--paper)}
 .theme-toggle .thumb{position:absolute;top:10%;left:5%;width:40%;height:80%;border-radius:50%;background:var(--paper);transform:translateX(125%);transition:transform 310ms cubic-bezier(.30,.85,.30,1.1),background-color 240ms ease;will-change:transform}
 :root[data-theme=dark] .theme-toggle .thumb{transform:translateX(0)}
 .theme-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:999px}
@@ -28,7 +28,7 @@ body, .theme-toggle .track,.theme-toggle .thumb{transition:background-color 240m
 .brand-mark{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:1020px) and (orientation:portrait), (max-width:680px){
  .theme-toggle{top:calc(4.7vh - 8px);right:calc(10.3vw - 4px)}
- .theme-toggle .track{width:clamp(48px,14.8vw,80px)}
+ .theme-toggle .track{width:clamp(44px,13.2vw,72px)}
  .main{width:100%;min-height:100vh;min-height:100svh;grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:"slogan" "copy" "logo";justify-items:center;align-content:space-between;gap:clamp(29px,5.1vh,60px);padding:clamp(83px,10.2vh,118px) 0 clamp(34px,6.25vh,71px)}
  .slogan{width:min(74.5vw,520px);align-self:start}
  .copy{width:72.2vw;max-width:580px;font-size:clamp(15px,3.88vw,21.8px);line-height:1.305;letter-spacing:.034em;text-align:justify;text-align-last:center;margin:0;align-self:center;justify-self:center}
@@ -80,7 +80,7 @@ body{position:fixed;inset:0;height:100vh;height:100svh;}
  .copy{width:100%;font-size:calc(var(--stage)*.019);text-align:left;text-align-last:auto;margin-top:calc(var(--stage)*.016);justify-self:start;align-self:start}
  .slogan{width:100%;justify-self:center;align-self:center}
  .logo{width:calc(var(--stage)*.1787);justify-self:start;align-self:end;margin:0}
- .theme-toggle .track{width:clamp(44px,3.93vw,82px)}
+ .theme-toggle .track{width:clamp(40px,3.5vw,74px)}
 }
 
 /* One short, softer kinetic-type entrance. */
@@ -104,11 +104,11 @@ body{position:fixed;inset:0;height:100vh;height:100svh;}
 /* Two permanently legible monochrome icons, inverted by the moving thumb. */
 .theme-toggle .track{isolation:isolate;overflow:hidden;border-radius:9999px}
 .theme-toggle .thumb{height:auto;aspect-ratio:1/1;border-radius:50%;z-index:1;transition:transform 350ms cubic-bezier(.24,.7,.25,1),background-color 240ms ease}
-.theme-toggle .mode-icon{position:absolute;z-index:2;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);color:white;mix-blend-mode:difference;pointer-events:none;display:block}
+.theme-toggle .mode-icon{position:absolute;z-index:2;top:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);color:white;mix-blend-mode:difference;pointer-events:none;display:block}
 .theme-toggle .mode-moon{left:25%}
 .theme-toggle .mode-sun{left:75%}
 @media(prefers-reduced-motion:reduce){.theme-toggle .thumb{transition:none}}
-</style></head><body><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch color mode"><span class="track" aria-hidden="true"><span class="thumb"></span><svg class="mode-icon mode-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.3 8.3 0 0 1 9.7 3.5 8.7 8.7 0 1 0 20.5 14.3Z"/></svg><svg class="mode-icon mode-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M18.7 5.3l-2.1 2.1m-9.2 9.2-2.1 2.1"/></svg></span></button><main class="main"><div class="slogan"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565.5 116.25 384.75 414.75" class="slogan-art" role="img" aria-label="נאר מיט סיעתא דשמיא ®">
+</style></head><body><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch color mode"><span class="track" aria-hidden="true"><span class="thumb"></span><svg class="mode-icon mode-moon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 9.2A6 6 0 0 1 6.8 2 6.2 6.2 0 1 0 14 9.2Z"/></svg><svg class="mode-icon mode-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.4v1.7m0 9.8v1.7M1.4 8h1.7m9.8 0h1.7M3.3 3.3l1.2 1.2m7 7 1.2 1.2m0-9.4-1.2 1.2m-7 7-1.2 1.2"/></svg></span></button><main class="main"><div class="slogan"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565.5 116.25 384.75 414.75" class="slogan-art" role="img" aria-label="נאר מיט סיעתא דשמיא ®">
 <defs>
 <g>
 <g id="adworx-art-glyph-0-0">
