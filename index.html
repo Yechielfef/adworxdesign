@@ -108,6 +108,11 @@ body{position:fixed;inset:0;height:100vh;height:100svh;}
 .theme-toggle .mode-moon{left:25%}
 .theme-toggle .mode-sun{left:75%}
 @media(prefers-reduced-motion:reduce){.theme-toggle .thumb{transition:none}}
+/* Match the original portrait alignment across desktop and landscape. Align the visible type and wordmark with the exact slogan's vertical edges. */
+@media(min-width:1021px), (min-width:681px) and (orientation:landscape){
+.copy{margin-top:calc(var(--stage)*-.005);text-align:justify;text-align-last:center}
+.logo{margin-bottom:0}
+}
 </style></head><body><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch color mode"><span class="track" aria-hidden="true"><span class="thumb"></span><svg class="mode-icon mode-moon" viewBox="0 0 24 24" fill="currentColor"><defs><mask id="theme-moon-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" style="mask-type:luminance"><rect width="24" height="24" fill="white"/><circle cx="15.8" cy="8.8" r="7.1" fill="black"/></mask></defs><circle cx="12" cy="12" r="9" mask="url(#theme-moon-cut)"/><path d="M18.6 2.2 19.3 4.4 21.5 5.1 19.3 5.8 18.6 8 17.9 5.8 15.7 5.1 17.9 4.4Z"/></svg><svg class="mode-icon mode-sun" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c1.7 6.3 3.9 8.5 10.2 10.2-6.3 1.7-8.5 3.9-10.2 10.2C10.3 15.9 8.1 13.7 1.8 12 8.1 10.3 10.3 8.1 12 1.8Z"/></svg></span></button><main class="main"><div class="slogan"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565.5 116.25 384.75 414.75" class="slogan-art" role="img" aria-label="נאר מיט סיעתא דשמיא ®">
 <defs>
 <g>
